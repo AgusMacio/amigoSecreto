@@ -41,7 +41,10 @@ function agregarAmigo() {
 function sortearAmigo() {
     let sorteoDeAmigoSecreto = Math.floor(Math.random() * nombresAmigosSecretos.length);
     let resultadoSorteo = nombresAmigosSecretos[sorteoDeAmigoSecreto]
-    resultadoDelJuego.innerHTML = resultadoSorteo;
+    let liElement = document.createElement('li');
+    let textNode = document.createTextNode(`El amigo secreto sorteado es: ${resultadoSorteo}`);
+    liElement.appendChild(textNode);
+    resultadoDelJuego.appendChild(liElement);
     if (nombresAmigosSecretos == "") {
         alert("No hay amigos para sortear");
     } else {
